@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #07090f;
+  --bg-secondary: #0d121d;
+  --bg-elevated: rgba(15, 23, 42, 0.72);
+  --bg-card-hover: rgba(20, 30, 52, 0.88);
+  --header-bg: rgba(7, 9, 15, 0.78);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.35);
+  --accent: #22d3ee;
+  --accent-secondary: #34d399;
+  --accent-soft: rgba(34, 211, 238, 0.1);
+  --grid-line: rgba(148, 163, 184, 0.05);
+  --code-keyword: #22d3ee;
+  --code-ident: #6ee7b7;
+  --code-string: #fcd34d;
+}
+
+html.light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-elevated: rgba(255, 255, 255, 0.85);
+  --bg-card-hover: #ffffff;
+  --header-bg: rgba(248, 250, 252, 0.85);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(2, 132, 199, 0.35);
+  --accent: #0284c7;
+  --accent-secondary: #059669;
+  --accent-soft: rgba(2, 132, 199, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.04);
+  --code-keyword: #0369a1;
+  --code-ident: #047857;
+  --code-string: #b45309;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.surface-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-strong);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
